@@ -1,0 +1,60 @@
+@import "tailwindcss";
+
+:root {
+  --background: #202124;
+  --foreground: #e8eaed;
+  --surface: #292a2d;
+  --tile: #3c4043;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+html,
+body {
+  background-color: #202124;
+  color: #e8eaed;
+}
+
+/* Custom sleek dark scrollbar for Meet side panel */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #5f6368;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #80868b;
+}
+
+@keyframes subtle-glitch {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  25% {
+    transform: translate(-1px, 1px);
+  }
+  50% {
+    transform: translate(1px, -1px);
+  }
+  75% {
+    transform: translate(-1px, 0);
+  }
+}
+
+.animate-glitch {
+  animation: subtle-glitch 0.25s infinite;
+}
