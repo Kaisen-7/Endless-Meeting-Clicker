@@ -24,5 +24,9 @@
     "eslint-config-next": "16.5.1",
     "tailwindcss": "4.3.3",
     "typescript": "^5"
+  },
+  "description": "Endless Meeting Clicker \u2014 game clicker/survival satir rapat online tanpa akhir berbasis Next.js.",
+  "engines": {
+    "node": ">=20.9"
   }
 }

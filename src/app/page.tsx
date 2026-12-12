@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import { MotionConfig } from 'framer-motion';
 import {
   Brain,
   Eye,
@@ -25,6 +26,8 @@ export default function HomePage() {
     affordableUpgradesCount,
     isMuted,
     toggleMute,
+    isPaused,
+    togglePause,
     startGame,
     nod,
     sendNoted,
@@ -39,20 +42,21 @@ export default function HomePage() {
 
   if (state.status === 'idle') {
     return (
-      <main className="min-h-screen bg-[#202124] text-[#e8eaed] flex items-center justify-center p-4 sm:p-6">
+      <MotionConfig reducedMotion="user">
+      <main className="min-h-dvh bg-[#202124] text-[#e8eaed] flex items-center justify-center p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6">
         <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center rounded-3xl border border-[#3c4043] bg-[#292a2d] p-5 sm:p-8 shadow-2xl">
           {/* Left: Google Meet Lobby Camera Preview */}
           <div className="md:col-span-6 flex flex-col gap-3">
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#3c4043] border border-[#5f6368]/60 flex flex-col items-center justify-center p-4">
+            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#3c4043] border border-[#5f6368]/60 flex flex-col items-center justify-center px-4 pt-10 pb-12">
               <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-[#202124]/80 px-2.5 py-1 text-[11px] font-medium text-[#aecbfa]">
                 <Video className="h-3.5 w-3.5 text-emerald-400" />
                 <span>Pratinjau Kamera</span>
               </div>
 
-              <div className="flex h-20 w-20 items-center justify-center rounded-full bg-[#202124] border-2 border-[#8ab4f8]/60 text-4xl shadow-lg">
+              <div className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-[#202124] border-2 border-[#8ab4f8]/60 text-3xl sm:text-4xl shadow-lg">
                 🙂
               </div>
-              <p className="mt-3 text-xs text-[#bdc1c6]">
+              <p className="mt-2.5 text-center text-xs text-[#bdc1c6]">
                 Wajah sudah disiapkan untuk mengangguk otomatis
               </p>
 
@@ -122,19 +126,24 @@ export default function HomePage() {
             <button
               type="button"
               onClick={startGame}
-              className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-[#8ab4f8] px-6 py-3.5 text-sm font-bold text-[#202124] shadow-lg hover:bg-[#aecbfa] active:scale-[0.99] transition-all cursor-pointer"
+              className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#8ab4f8] px-6 py-3.5 text-sm font-bold text-[#202124] shadow-lg hover:bg-[#aecbfa] focus:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.99] transition-all cursor-pointer"
             >
               <Play className="h-4 w-4 fill-current" />
               <span>Gabung Rapat Sekarang</span>
             </button>
+            <p className="mt-3 hidden text-center text-[11px] text-[#9aa0a6] sm:block">
+              Shortcut: Spasi angguk · N noted · T jempol · C kamera · P jeda
+            </p>
           </div>
         </div>
       </main>
+      </MotionConfig>
     );
   }
 
   return (
-    <div className="h-screen w-screen overflow-hidden flex flex-col bg-[#202124] text-[#e8eaed]">
+    <MotionConfig reducedMotion="user">
+    <div className="h-dvh w-full overflow-hidden flex flex-col bg-[#202124] text-[#e8eaed]">
       <StatusHeader
         elapsedSeconds={state.elapsedSeconds}
         bestDurationSeconds={state.bestDurationSeconds}
@@ -143,8 +152,29 @@ export default function HomePage() {
         clout={state.clout}
         rates={rates}
         isMuted={isMuted}
+        isPaused={isPaused}
         onToggleMute={toggleMute}
+        onTogglePause={togglePause}
       />
+
+      {isPaused && state.status === 'playing' && (
+        <div
+          role="status"
+          className="flex shrink-0 flex-wrap items-center justify-center gap-x-4 gap-y-2 border-b border-amber-500/40 bg-amber-500/10 px-4 py-2"
+        >
+          <p className="text-xs font-semibold text-amber-200 sm:text-sm">
+            Rapat dijeda — kewarasan, kecurigaan, dan hitung mundur QTE berhenti.
+          </p>
+          <button
+            type="button"
+            onClick={togglePause}
+            className="inline-flex min-h-11 items-center gap-1.5 rounded-full bg-amber-400 px-4 text-xs font-extrabold text-[#202124] transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white cursor-pointer"
+          >
+            <Play className="h-3.5 w-3.5 fill-current" />
+            Lanjutkan Rapat
+          </button>
+        </div>
+      )}
 
       <div className="flex flex-1 min-h-0 overflow-hidden">
         <MeetingGrid
@@ -176,7 +206,7 @@ export default function HomePage() {
         isCameraOff={state.isCameraOff}
         notedCooldown={state.notedCooldown}
         thumbCooldown={state.thumbCooldown}
-        disabled={state.status !== 'playing' || state.activeEvent !== null}
+        disabled={state.status !== 'playing' || state.activeEvent !== null || isPaused}
         affordableUpgradesCount={affordableUpgradesCount}
         isSidePanelOpen={isSidePanelOpen}
         onNod={nod}
@@ -193,6 +223,7 @@ export default function HomePage() {
             event={state.activeEvent}
             expiresAt={state.activeEventExpiresAt}
             totalDurationSec={state.activeEventDurationSec}
+            isPaused={isPaused}
             onResolve={resolveQTE}
           />
         )}
@@ -210,5 +241,6 @@ export default function HomePage() {
         />
       )}
     </div>
+    </MotionConfig>
   );
 }

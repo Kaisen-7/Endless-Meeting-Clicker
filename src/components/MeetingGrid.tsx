@@ -108,7 +108,7 @@ export function MeetingGrid({
       </div>
 
       {/* 2x2 Google Meet Participant Grid */}
-      <div className="grid flex-1 grid-cols-1 sm:grid-cols-2 gap-3 min-h-0">
+      <div className="grid flex-1 grid-cols-2 gap-2 sm:gap-3 min-h-0">
         {/* Tile 1: Pak Bos (VP of Synergy) */}
         <div
           className={`relative flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#3c4043] p-4 transition-all duration-200 ${

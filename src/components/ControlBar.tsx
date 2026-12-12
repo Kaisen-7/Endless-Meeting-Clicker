@@ -57,7 +57,7 @@ export function ControlBar({
   const thumbReady = thumbCooldown <= 0 && !disabled;
 
   return (
-    <footer className="shrink-0 border-t border-[#3c4043] bg-[#202124] px-3 py-2.5 sm:px-5">
+    <footer className="shrink-0 border-t border-[#3c4043] bg-[#202124] px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-5">
       <div className="mx-auto flex items-center justify-between gap-2">
         {/* Left: Meeting Code & Time */}
         <div className="hidden lg:flex items-center gap-2 text-xs text-[#9aa0a6]">
@@ -75,7 +75,7 @@ export function ControlBar({
             type="button"
             onClick={onNod}
             disabled={disabled}
-            className="group relative flex items-center gap-2 rounded-full bg-[#8ab4f8] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#202124] shadow-md hover:bg-[#aecbfa] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
+            className="group relative flex items-center gap-2 min-h-11 rounded-full bg-[#8ab4f8] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#202124] shadow-md hover:bg-[#aecbfa] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ab4f8]"
           >
             <UserCheck className="h-4 w-4 shrink-0" />
             <span>Angguk-angguk</span>
@@ -89,7 +89,7 @@ export function ControlBar({
             type="button"
             onClick={onSendNoted}
             disabled={!notedReady}
-            className={`relative overflow-hidden flex items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium border transition-all ${
+            className={`relative overflow-hidden flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium border transition-all ${
               notedReady
                 ? 'bg-[#3c4043] border-[#5f6368] text-white hover:bg-[#4a4e52] active:scale-95 cursor-pointer'
                 : 'bg-[#292a2d] border-[#3c4043] text-[#9aa0a6] cursor-not-allowed'
@@ -120,7 +120,7 @@ export function ControlBar({
             type="button"
             onClick={onSendThumb}
             disabled={!thumbReady}
-            className={`relative overflow-hidden flex items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium border transition-all ${
+            className={`relative overflow-hidden flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium border transition-all ${
               thumbReady
                 ? 'bg-[#3c4043] border-[#5f6368] text-white hover:bg-[#4a4e52] active:scale-95 cursor-pointer'
                 : 'bg-[#292a2d] border-[#3c4043] text-[#9aa0a6] cursor-not-allowed'
@@ -151,8 +151,10 @@ export function ControlBar({
             type="button"
             onClick={onToggleCamera}
             disabled={disabled}
+            aria-pressed={isCameraOff}
+            aria-label={isCameraOff ? 'Nyalakan kamera (keluar Mode Rebahan)' : 'Matikan kamera (Mode Rebahan)'}
             title="Matikan kamera untuk memulihkan Kewarasan (+4/dtk), tapi Kecurigaan Bos naik drastis!"
-            className={`flex items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold border transition-all active:scale-95 disabled:opacity-50 cursor-pointer ${
+            className={`flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold border transition-all active:scale-95 disabled:opacity-50 cursor-pointer ${
               isCameraOff
                 ? 'bg-rose-600 border-rose-500 text-white hover:bg-rose-500 shadow-[0_0_16px_rgba(225,29,72,0.4)]'
                 : 'bg-[#3c4043] border-[#5f6368] text-white hover:bg-[#4a4e52]'
@@ -177,7 +179,9 @@ export function ControlBar({
           <button
             type="button"
             onClick={onToggleSidePanel}
-            className={`relative flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium border transition-colors cursor-pointer ${
+            aria-expanded={isSidePanelOpen}
+            aria-label="Buka panel upgrade dan chat"
+            className={`relative flex min-h-11 items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium border transition-colors cursor-pointer ${
               isSidePanelOpen
                 ? 'bg-[#8ab4f8]/20 border-[#8ab4f8] text-[#8ab4f8]'
                 : 'bg-[#292a2d] border-[#3c4043] text-[#e8eaed]'

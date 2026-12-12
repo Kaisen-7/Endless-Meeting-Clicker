@@ -15,6 +15,7 @@ interface QTEModalProps {
   event: MeetingEvent;
   expiresAt: number;
   totalDurationSec: number;
+  isPaused: boolean;
   onResolve: (choiceIndex: number | 'timeout') => void;
 }
 
@@ -35,6 +36,7 @@ export function QTEModal({
   event,
   expiresAt,
   totalDurationSec,
+  isPaused,
   onResolve,
 }: QTEModalProps) {
   const [remainingMs, setRemainingMs] = useState(() =>
@@ -43,6 +45,7 @@ export function QTEModal({
   const resolvedRef = useRef(false);
 
   useEffect(() => {
+    if (isPaused) return;
     resolvedRef.current = false;
     const interval = window.setInterval(() => {
       const left = Math.max(0, expiresAt - Date.now());
@@ -55,7 +58,7 @@ export function QTEModal({
     }, 50);
 
     return () => window.clearInterval(interval);
-  }, [expiresAt, onResolve]);
+  }, [expiresAt, onResolve, isPaused]);
 
   const progressPct = Math.max(
     0,
@@ -70,12 +73,15 @@ export function QTEModal({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm">
+    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-black/75 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm sm:items-center sm:p-4">
       <motion.div
         initial={{ scale: 0.9, opacity: 0 }}
         animate={{ scale: 1, opacity: 1 }}
         exit={{ scale: 0.92, opacity: 0 }}
-        className="w-full max-w-lg overflow-hidden rounded-2xl border-2 border-rose-500 bg-[#202124] shadow-[0_0_50px_rgba(244,63,94,0.45)]"
+        role="alertdialog"
+        aria-modal="true"
+        aria-label={`Gangguan mendadak: ${event.title}`}
+        className="max-h-[calc(100dvh-1.5rem)] w-full max-w-lg overflow-y-auto rounded-2xl border-2 border-rose-500 bg-[#202124] shadow-[0_0_50px_rgba(244,63,94,0.45)]"
       >
         {/* Top Urgent Progress Bar */}
         <div className="h-2 w-full bg-[#3c4043]">
@@ -116,15 +122,18 @@ export function QTEModal({
               <button
                 key={opt.label}
                 type="button"
+                autoFocus={idx === 0}
+                disabled={isPaused}
                 onClick={() => handlePick(idx)}
-                className="w-full rounded-xl border border-[#5f6368] bg-[#3c4043] px-4 py-3 text-left text-sm font-medium text-white hover:border-[#8ab4f8] hover:bg-[#4a4e52] active:scale-[0.99] transition-all cursor-pointer"
+                className="min-h-12 w-full rounded-xl border border-[#5f6368] bg-[#3c4043] px-4 py-3 text-left text-sm font-medium text-white hover:border-[#8ab4f8] hover:bg-[#4a4e52] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ab4f8] active:scale-[0.99] transition-all cursor-pointer disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {opt.label}
               </button>
             ))}
           </div>
 
-          <p className="mt-3 text-center text-[11px] text-[#9aa0a6]">
+          <p className="mt-3 text-center text-[11px] text-[#9aa0a6]" role="status">
+            {isPaused ? 'Jeda — hitung mundur QTE berhenti. ' : ''}
             Pilih cepat sebelum waktu habis (+{event.failSuspicionPenalty ?? 25}{' '}
             Kecurigaan jika gagal!)
           </p>

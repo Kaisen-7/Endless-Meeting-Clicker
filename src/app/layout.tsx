@@ -1,4 +1,4 @@
-import type { Metadata } from 'next';
+import type { Metadata, Viewport } from 'next';
 import { Geist, Geist_Mono } from 'next/font/google';
 import './globals.css';
 
@@ -16,6 +16,27 @@ export const metadata: Metadata = {
   title: 'Endless Meeting Clicker — Simulator Rapat Tanpa Akhir',
   description:
     'Bertahan hidup di rapat online tanpa akhir. Jaga kewarasan, tekan kecurigaan bos, dan kumpulkan poin pencitraan.',
+  keywords: ['game', 'clicker', 'rapat online', 'simulator', 'satire kantor'],
+  openGraph: {
+    title: 'Endless Meeting Clicker — Simulator Rapat Tanpa Akhir',
+    description:
+      'Pak Bos membuka presentasi 84 slide. Angguk-angguk, ketik "Noted Pak", dan bertahanlah selama mungkin.',
+    type: 'website',
+    locale: 'id_ID',
+  },
+  twitter: {
+    card: 'summary',
+    title: 'Endless Meeting Clicker',
+    description:
+      'Game satire rapat tanpa akhir: jaga kewarasan, tekan kecurigaan bos, kumpulkan poin pencitraan.',
+  },
+};
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  viewportFit: 'cover',
+  themeColor: '#202124',
 };
 
 export default function RootLayout({

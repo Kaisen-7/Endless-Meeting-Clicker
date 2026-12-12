@@ -12,6 +12,8 @@ Game *clicker* sekaligus *survival* satir dengan antarmuka parodi Google Meet mo
   - **Toggle Kamera ON/OFF** (`C`): Beralih ke Mode Rebahan.
 - **Gangguan Mendadak (QTE):** Muncul tiap 20–35 detik (Bos memanggil nama, mic lupa di-mute, salah *share screen*, hingga evaluasi mendadak).
 - **Toko Upgrade Pasif:** Mulai dari *Kopi Susu Gula Aren*, *Video Loop Mengangguk*, *Kacamata Anti-Ngantuk*, *Bot Chat "Siap Pak"*, *Background Blur Estetik*, hingga *AI Avatar Executive* dengan *cost scaling* `Math.floor(baseCost * 1.15^count)`.
+- **Jeda Rapat:** Tombol Jeda/Lanjut atau `P`/`Esc` menghentikan seluruh loop (termasuk hitung mundur QTE, yang tenggatnya digeser sejauh durasi jeda); jeda otomatis saat tab disembunyikan.
+- **Responsif & Aksesibilitas:** Layout `100dvh` + *safe area*, target sentuh minimal 44px, `role="progressbar"` pada gauge, dialog QTE/game over yang benar, dan menghormati `prefers-reduced-motion`.
 - **Rekor Lokal:** Durasi bertahan terlama disimpan di `localStorage`.
 
 ## Tech Stack
@@ -21,6 +23,8 @@ Game *clicker* sekaligus *survival* satir dengan antarmuka parodi Google Meet mo
 - **State & Audio:** React `useReducer` + Web Audio API
 
 ## Menjalankan Secara Lokal
+
+Butuh Node.js >= 20.9.
 
 ```bash
 npm install
@@ -32,7 +36,33 @@ Buka `http://localhost:3000` di browser untuk memulai rapat.
 ## Verifikasi Build
 
 ```bash
-npx tsc --noEmit
 npm run lint
 npm run build
+npx tsc --noEmit
+```
+
+Catatan: `tsc` dijalankan setelah `build` karena tipe rute dihasilkan oleh Next.js saat build.
+
+## Struktur Repo
+
+```text
+docs/
+└── rancangan-game.md        # Spesifikasi teknis & balancing game
+src/
+├── app/
+│   ├── page.tsx             # Lobby + layar rapat + banner jeda
+│   ├── layout.tsx           # Metadata, viewport, font
+│   ├── globals.css          # Tailwind + aturan global
+│   └── icon.svg             # Ikon aplikasi
+├── components/
+│   ├── StatusHeader.tsx     # Timer, gauge Kewarasan/Kecurigaan, poin, jeda
+│   ├── MeetingGrid.tsx      # Grid peserta rapat parodi Google Meet
+│   ├── SidePanel.tsx        # Toko upgrade + chat rapat (drawer di mobile)
+│   ├── ControlBar.tsx       # Angguk, Noted Pak, jempol, toggle kamera
+│   ├── QTEModal.tsx         # Gangguan mendadak (QTE)
+│   └── GameOverModal.tsx    # Surat PHK / insiden kewarasan
+├── data/                    # buzzwords, events (QTE), upgrades
+├── hooks/useMeetingGame.ts  # Game loop, jeda, QTE, upgrade, rekor
+├── lib/sound.ts             # Efek suara Web Audio API
+└── types/meeting.ts         # Definisi tipe TypeScript
 ```

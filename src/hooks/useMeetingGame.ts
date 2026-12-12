@@ -143,7 +143,8 @@ type Action =
   | { type: 'RESOLVE_QTE'; choiceIndex: number | 'timeout' }
   | { type: 'CLEAR_FEEDBACK'; id: string }
   | { type: 'PUSH_CHAT'; message: ChatMessage }
-  | { type: 'SET_BUZZWORD'; text: string; speaking: boolean };
+  | { type: 'SET_BUZZWORD'; text: string; speaking: boolean }
+  | { type: 'SHIFT_QTE_EXPIRY'; deltaMs: number };
 
 function finalizeGameOver(
   state: MeetingState,
@@ -457,6 +458,14 @@ function meetingReducer(state: MeetingState, action: Action): MeetingState {
       };
     }
 
+    case 'SHIFT_QTE_EXPIRY': {
+      if (!state.activeEvent || state.activeEventExpiresAt === null) return state;
+      return {
+        ...state,
+        activeEventExpiresAt: state.activeEventExpiresAt + action.deltaMs,
+      };
+    }
+
     default:
       return state;
   }
@@ -467,6 +476,9 @@ export function useMeetingGame() {
     createInitialState(0)
   );
   const [isMuted, setIsMuted] = useState(false);
+  const [isPaused, setIsPaused] = useState(false);
+  const pausedAtRef = useRef<number | null>(null);
+  const isPausedRef = useRef(false);
 
   const nextQteAtRef = useRef<number>(22);
   const nextBotChatAtRef = useRef<number>(10);
@@ -531,9 +543,9 @@ export function useMeetingGame() {
     return () => window.clearTimeout(timer);
   }, [state.lastFeedback]);
 
-  // Main 100ms game loop while playing
+  // Main 100ms game loop while playing (berhenti saat jeda)
   useEffect(() => {
-    if (state.status !== 'playing') return;
+    if (state.status !== 'playing' || isPaused) return;
 
     const interval = window.setInterval(() => {
       const current = stateRef.current;
@@ -624,9 +636,39 @@ export function useMeetingGame() {
     }, TICK_MS);
 
     return () => window.clearInterval(interval);
-  }, [state.status]);
+  }, [state.status, isPaused]);
+
+  const togglePause = useCallback(() => {
+    if (stateRef.current.status !== 'playing') return;
+    if (isPausedRef.current) {
+      // Lanjut: geser tenggat QTE sejauh durasi jeda agar adil
+      if (pausedAtRef.current !== null) {
+        dispatch({ type: 'SHIFT_QTE_EXPIRY', deltaMs: Date.now() - pausedAtRef.current });
+      }
+      pausedAtRef.current = null;
+      isPausedRef.current = false;
+      setIsPaused(false);
+    } else {
+      pausedAtRef.current = Date.now();
+      isPausedRef.current = true;
+      setIsPaused(true);
+    }
+  }, []);
+
+  // Jeda otomatis saat tab disembunyikan
+  useEffect(() => {
+    if (state.status !== 'playing') return;
+    const onVisibility = () => {
+      if (document.hidden && !isPausedRef.current) togglePause();
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+    return () => document.removeEventListener('visibilitychange', onVisibility);
+  }, [state.status, togglePause]);
 
   const startGame = useCallback(() => {
+    pausedAtRef.current = null;
+    isPausedRef.current = false;
+    setIsPaused(false);
     nextQteAtRef.current = 18 + Math.random() * 10;
     nextBotChatAtRef.current = 10;
     nextAmbientChatAtRef.current = 14 + Math.random() * 6;
@@ -637,7 +679,7 @@ export function useMeetingGame() {
   }, []);
 
   const nod = useCallback(() => {
-    if (stateRef.current.status !== 'playing' || stateRef.current.activeEvent) {
+    if (stateRef.current.status !== 'playing' || stateRef.current.activeEvent || isPausedRef.current) {
       return;
     }
     soundFx.nod();
@@ -648,6 +690,7 @@ export function useMeetingGame() {
     if (
       stateRef.current.status !== 'playing' ||
       stateRef.current.activeEvent ||
+      isPausedRef.current ||
       stateRef.current.notedCooldown > 0
     ) {
       return;
@@ -660,6 +703,7 @@ export function useMeetingGame() {
     if (
       stateRef.current.status !== 'playing' ||
       stateRef.current.activeEvent ||
+      isPausedRef.current ||
       stateRef.current.thumbCooldown > 0
     ) {
       return;
@@ -673,7 +717,7 @@ export function useMeetingGame() {
   }, []);
 
   const toggleCamera = useCallback(() => {
-    if (stateRef.current.status !== 'playing' || stateRef.current.activeEvent) {
+    if (stateRef.current.status !== 'playing' || stateRef.current.activeEvent || isPausedRef.current) {
       return;
     }
     soundFx.camToggle(!stateRef.current.isCameraOff);
@@ -683,6 +727,7 @@ export function useMeetingGame() {
   const buyUpgrade = useCallback((upgradeId: string) => {
     const target = stateRef.current.upgrades.find((u) => u.id === upgradeId);
     if (!target) return;
+    if (isPausedRef.current) return;
     if (stateRef.current.clout < getUpgradeCost(target)) return;
     soundFx.buyUpgrade();
     dispatch({ type: 'BUY_UPGRADE', upgradeId });
@@ -690,7 +735,7 @@ export function useMeetingGame() {
 
   const resolveQTE = useCallback((choiceIndex: number | 'timeout') => {
     const active = stateRef.current.activeEvent;
-    if (!active) return;
+    if (!active || isPausedRef.current) return;
     if (choiceIndex === 'timeout') {
       soundFx.qteFail();
     } else {
@@ -716,7 +761,13 @@ export function useMeetingGame() {
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       const current = stateRef.current;
-      if (current.status !== 'playing' || current.activeEvent) return;
+      if (current.status !== 'playing') return;
+      if (e.code === 'KeyP' || e.code === 'Escape') {
+        e.preventDefault();
+        togglePause();
+        return;
+      }
+      if (current.activeEvent || isPausedRef.current) return;
       const tag = (e.target as HTMLElement | null)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
 
@@ -736,7 +787,7 @@ export function useMeetingGame() {
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [nod, sendNoted, sendThumb, toggleCamera]);
+  }, [nod, sendNoted, sendThumb, toggleCamera, togglePause]);
 
   const rates = useMemo(
     () => computeRates(state.upgrades, state.isCameraOff),
@@ -755,6 +806,8 @@ export function useMeetingGame() {
     affordableUpgradesCount,
     isMuted,
     toggleMute,
+    isPaused,
+    togglePause,
     startGame,
     nod,
     sendNoted,

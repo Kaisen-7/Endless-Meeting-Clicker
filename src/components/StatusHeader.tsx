@@ -4,6 +4,8 @@ import {
   Brain,
   Clock,
   Eye,
+  Pause,
+  Play,
   Sparkles,
   Trophy,
   Volume2,
@@ -19,7 +21,9 @@ interface StatusHeaderProps {
   clout: number;
   rates: ComputedRates;
   isMuted: boolean;
+  isPaused: boolean;
   onToggleMute: () => void;
+  onTogglePause: () => void;
 }
 
 export function formatDuration(seconds: number): string {
@@ -42,7 +46,9 @@ export function StatusHeader({
   clout,
   rates,
   isMuted,
+  isPaused,
   onToggleMute,
+  onTogglePause,
 }: StatusHeaderProps) {
   const sanityLow = sanity < 25;
   const suspicionHigh = suspicion > 75;
@@ -68,11 +74,13 @@ export function StatusHeader({
         <div className="flex items-center gap-2.5 sm:gap-4">
           <div className="flex items-center gap-2 rounded-lg bg-[#292a2d] px-2.5 py-1.5 border border-[#3c4043]">
             <span className="relative flex h-2.5 w-2.5">
+              {!isPaused && (
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-rose-500 opacity-75" />
+            )}
               <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose-500" />
             </span>
             <span className="text-xs font-semibold tracking-wide text-[#e8eaed] hidden sm:inline">
-              REC · All-Hands Q4
+              {isPaused ? 'JEDA · All-Hands Q4' : 'REC · All-Hands Q4'}
             </span>
             <span className="font-mono text-sm font-bold text-white tabular-nums flex items-center gap-1">
               <Clock className="h-3.5 w-3.5 text-[#9aa0a6]" />
@@ -124,7 +132,14 @@ export function StatusHeader({
                 </span>
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-[#3c4043]">
+            <div
+              role="progressbar"
+              aria-label="Kewarasan"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(sanity)}
+              className="h-2 w-full overflow-hidden rounded-full bg-[#3c4043]"
+            >
               <div
                 className={`h-full rounded-full transition-all duration-150 ${sanityBarColor}`}
                 style={{ width: `${Math.max(0, Math.min(100, sanity))}%` }}
@@ -162,7 +177,14 @@ export function StatusHeader({
                 </span>
               </span>
             </div>
-            <div className="h-2 w-full overflow-hidden rounded-full bg-[#3c4043]">
+            <div
+              role="progressbar"
+              aria-label="Kecurigaan Bos"
+              aria-valuemin={0}
+              aria-valuemax={100}
+              aria-valuenow={Math.round(suspicion)}
+              className="h-2 w-full overflow-hidden rounded-full bg-[#3c4043]"
+            >
               <div
                 className={`h-full rounded-full transition-all duration-150 ${suspicionBarColor}`}
                 style={{ width: `${Math.max(0, Math.min(100, suspicion))}%` }}
@@ -194,10 +216,26 @@ export function StatusHeader({
 
           <button
             type="button"
+            onClick={onTogglePause}
+            aria-label={isPaused ? 'Lanjutkan rapat' : 'Jeda rapat'}
+            aria-pressed={isPaused}
+            title={isPaused ? 'Lanjut (P)' : 'Jeda (P)'}
+            className={`flex h-11 items-center gap-1.5 rounded-full border px-3.5 text-xs font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ab4f8] ${
+              isPaused
+                ? 'border-emerald-500/60 bg-emerald-500/15 text-emerald-300'
+                : 'border-[#3c4043] bg-[#292a2d] text-[#e8eaed] hover:bg-[#3c4043]'
+            }`}
+          >
+            {isPaused ? <Play className="h-4 w-4" /> : <Pause className="h-4 w-4" />}
+            <span className="hidden sm:inline">{isPaused ? 'Lanjut' : 'Jeda'}</span>
+          </button>
+
+          <button
+            type="button"
             onClick={onToggleMute}
             aria-label={isMuted ? 'Aktifkan suara' : 'Bisukan suara'}
             title={isMuted ? 'Aktifkan efek suara' : 'Bisukan efek suara'}
-            className="flex h-9 w-9 items-center justify-center rounded-full bg-[#292a2d] border border-[#3c4043] text-[#e8eaed] hover:bg-[#3c4043] transition-colors cursor-pointer"
+            className="flex h-11 w-11 items-center justify-center rounded-full bg-[#292a2d] border border-[#3c4043] text-[#e8eaed] hover:bg-[#3c4043] transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ab4f8]"
           >
             {isMuted ? (
               <VolumeX className="h-4 w-4 text-[#9aa0a6]" />

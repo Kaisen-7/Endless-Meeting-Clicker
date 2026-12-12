@@ -34,11 +34,14 @@ export function GameOverModal({
   const isFired = reason === 'fired';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-md">
+    <div className="fixed inset-0 z-50 flex items-end justify-center overflow-y-auto bg-black/80 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-md sm:items-center sm:p-4">
       <motion.div
         initial={{ scale: 0.92, opacity: 0, y: 12 }}
         animate={{ scale: 1, opacity: 1, y: 0 }}
-        className={`w-full max-w-lg overflow-hidden rounded-2xl border-2 shadow-2xl ${
+        role="dialog"
+        aria-modal="true"
+        aria-label={isFired ? 'Anda dipecat' : 'Kewarasan habis'}
+        className={`max-h-[calc(100dvh-1.5rem)] w-full max-w-lg overflow-y-auto rounded-2xl border-2 shadow-2xl ${
           isFired
             ? 'border-rose-500/80 bg-[#1f1d1e]'
             : 'border-amber-400/80 bg-[#1d2026]'
@@ -159,8 +162,9 @@ export function GameOverModal({
 
           <button
             type="button"
+            autoFocus
             onClick={onRestart}
-            className="mt-5 flex w-full items-center justify-center gap-2 rounded-full bg-[#8ab4f8] px-5 py-3 text-sm font-bold text-[#202124] hover:bg-[#aecbfa] active:scale-[0.99] transition-all cursor-pointer"
+            className="mt-5 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#8ab4f8] px-5 py-3 text-sm font-bold text-[#202124] hover:bg-[#aecbfa] focus:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.99] transition-all cursor-pointer"
           >
             <RotateCcw className="h-4 w-4" />
             <span>Gabung Rapat Baru</span>

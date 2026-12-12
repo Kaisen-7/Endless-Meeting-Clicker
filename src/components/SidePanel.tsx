@@ -71,7 +71,7 @@ export function SidePanel({
           <button
             type="button"
             onClick={() => setActiveTab('shop')}
-            className={`relative flex flex-1 items-center justify-center gap-1.5 pb-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`relative flex min-h-11 flex-1 items-center justify-center gap-1.5 pb-2.5 text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === 'shop'
                 ? 'text-[#8ab4f8] border-b-2 border-[#8ab4f8]'
                 : 'text-[#9aa0a6] hover:text-[#e8eaed]'
@@ -89,7 +89,7 @@ export function SidePanel({
           <button
             type="button"
             onClick={() => setActiveTab('chat')}
-            className={`relative flex flex-1 items-center justify-center gap-1.5 pb-2.5 text-xs font-semibold transition-colors cursor-pointer ${
+            className={`relative flex min-h-11 flex-1 items-center justify-center gap-1.5 pb-2.5 text-xs font-semibold transition-colors cursor-pointer ${
               activeTab === 'chat'
                 ? 'text-[#8ab4f8] border-b-2 border-[#8ab4f8]'
                 : 'text-[#9aa0a6] hover:text-[#e8eaed]'
@@ -106,7 +106,7 @@ export function SidePanel({
         <button
           type="button"
           onClick={onCloseMobile}
-          className="mb-2 ml-2 rounded-full p-1 text-[#9aa0a6] hover:bg-[#3c4043] hover:text-white lg:hidden cursor-pointer"
+          className="mb-1 ml-2 flex h-11 w-11 items-center justify-center rounded-full text-[#9aa0a6] hover:bg-[#3c4043] hover:text-white lg:hidden cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ab4f8]"
           aria-label="Tutup panel"
         >
           <X className="h-4 w-4" />
