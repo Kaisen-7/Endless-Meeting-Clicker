@@ -2,6 +2,8 @@
 
 Game *clicker* sekaligus *survival* satir dengan antarmuka parodi Google Meet mode gelap. Bertahanlah selama mungkin di rapat online tanpa akhir dengan menjaga **Kewarasan (Sanity)** agar tidak habis, menekan **Kecurigaan Bos (Suspicion)** agar tidak dipecat HRD, dan mengumpulkan **Poin Pencitraan (Clout)** untuk membeli *upgrade* pasif.
 
+**Main sekarang:** [endless-meeting-clicker.vercel.app](https://endless-meeting-clicker.vercel.app)
+
 ## Mekanik Utama
 
 - **Kewarasan & Mode Rebahan:** Saat kamera ON, Kewarasan turun `-1.5/detik` dan Kecurigaan naik `+1/detik`. Matikan kamera (*Mode Rebahan*) untuk memulihkan Kewarasan `+4/detik`, namun Kecurigaan Bos melonjak `+6/detik`.
