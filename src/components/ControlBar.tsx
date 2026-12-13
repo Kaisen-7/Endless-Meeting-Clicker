@@ -75,10 +75,10 @@ export function ControlBar({
             type="button"
             onClick={onNod}
             disabled={disabled}
-            className="group relative flex items-center gap-2 min-h-11 rounded-full bg-[#8ab4f8] px-4 py-2.5 text-xs sm:text-sm font-semibold text-[#202124] shadow-md hover:bg-[#aecbfa] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ab4f8]"
+            className="group relative flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#8ab4f8] px-4 py-2.5 text-sm font-bold shadow-[0_0_18px_rgba(138,180,248,0.35)] sm:min-h-11 sm:w-auto sm:text-sm sm:font-semibold text-[#202124] shadow-md hover:bg-[#aecbfa] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ab4f8]"
           >
             <UserCheck className="h-4 w-4 shrink-0" />
-            <span>Angguk-angguk</span>
+            <span className="whitespace-nowrap">Angguk-angguk</span><span className="whitespace-nowrap text-[11px] font-semibold opacity-70 sm:hidden">+2 Poin · -1 Curiga</span>
             <span className="hidden md:inline rounded-full bg-[#202124]/15 px-1.5 py-0.5 text-[10px] font-mono">
               +2 Poin · -1 Curiga [Spasi]
             </span>
@@ -188,9 +188,9 @@ export function ControlBar({
             }`}
           >
             <PanelRight className="h-4 w-4" />
-            <span className="hidden sm:inline">Panel</span>
+            <span>Upgrade</span>
             {affordableUpgradesCount > 0 && (
-              <span className="flex h-4 min-w-[16px] items-center justify-center rounded-full bg-emerald-500 px-1 text-[10px] font-bold text-slate-950">
+              <span className="flex h-5 min-w-[20px] animate-pulse items-center justify-center rounded-full bg-emerald-500 px-1 text-[11px] font-extrabold text-slate-950">
                 {affordableUpgradesCount}
               </span>
             )}

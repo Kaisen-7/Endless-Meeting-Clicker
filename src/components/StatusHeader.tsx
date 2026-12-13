@@ -68,8 +68,8 @@ export function StatusHeader({
         : 'bg-rose-500';
 
   return (
-    <header className="shrink-0 border-b border-[#3c4043] bg-[#202124] px-3 py-2.5 sm:px-5">
-      <div className="mx-auto flex flex-wrap items-center justify-between gap-3">
+    <header className="shrink-0 border-b border-[#3c4043] bg-[#202124] px-2.5 py-2 sm:px-5 sm:py-2.5">
+      <div className="mx-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 sm:gap-3">
         {/* Left: Meeting Badge + Timer + Record */}
         <div className="flex items-center gap-2.5 sm:gap-4">
           <div className="flex items-center gap-2 rounded-lg bg-[#292a2d] px-2.5 py-1.5 border border-[#3c4043]">
@@ -101,7 +101,7 @@ export function StatusHeader({
         </div>
 
         {/* Center: Sanity & Suspicion Gauges */}
-        <div className="flex flex-1 flex-wrap items-center justify-center gap-3 sm:gap-5 max-w-2xl">
+        <div className="order-3 flex w-full flex-1 items-center justify-center gap-2 sm:order-none sm:w-auto sm:gap-5 max-w-2xl">
           {/* Kewarasan (Sanity) */}
           <div
             className={`flex-1 min-w-[140px] max-w-[260px] rounded-xl bg-[#292a2d] px-3 py-1.5 border transition-colors ${
@@ -118,6 +118,7 @@ export function StatusHeader({
                   }`}
                 />
                 Kewarasan
+                {sanityLow && <span className="font-bold text-rose-400">· Kritis!</span>}
               </span>
               <span className="font-mono text-[11px] text-[#9aa0a6]">
                 <strong
@@ -163,6 +164,7 @@ export function StatusHeader({
                   }`}
                 />
                 Kecurigaan Bos
+                {suspicionHigh && <span className="font-bold text-rose-400">· Bahaya!</span>}
               </span>
               <span className="font-mono text-[11px] text-[#9aa0a6]">
                 <strong
@@ -198,7 +200,7 @@ export function StatusHeader({
           <div className="flex items-center gap-2 rounded-xl bg-[#8ab4f8]/15 border border-[#8ab4f8]/40 px-3 py-1.5">
             <Sparkles className="h-4 w-4 text-[#8ab4f8]" />
             <div className="leading-tight">
-              <div className="text-[10px] uppercase tracking-wider text-[#aecbfa]">
+              <div className="hidden text-[10px] uppercase tracking-wider text-[#aecbfa] sm:block">
                 Poin Pencitraan
               </div>
               <div className="flex items-baseline gap-1.5">

@@ -39,6 +39,7 @@ export default function HomePage() {
   } = useMeetingGame();
 
   const [isSidePanelOpen, setIsSidePanelOpen] = useState(false);
+  const [hintDismissed, setHintDismissed] = useState(false);
 
   if (state.status === 'idle') {
     return (
@@ -156,6 +157,32 @@ export default function HomePage() {
         onToggleMute={toggleMute}
         onTogglePause={togglePause}
       />
+
+      {!hintDismissed &&
+        !isPaused &&
+        state.status === 'playing' &&
+        state.elapsedSeconds < 20 &&
+        state.totalNods < 5 && (
+          <div
+            role="status"
+            className="flex shrink-0 items-center justify-center gap-x-3 gap-y-1 border-b border-[#8ab4f8]/40 bg-[#8ab4f8]/10 px-3 py-1.5"
+          >
+            <p className="text-center text-[11px] leading-snug text-[#aecbfa] sm:text-xs">
+              <strong className="text-white">Cara bertahan:</strong> tekan{' '}
+              <strong className="text-white">Angguk-angguk</strong> untuk poin
+              dan menurunkan kecurigaan. Kewarasan habis atau kecurigaan 100%
+              = rapat berakhir!
+            </p>
+            <button
+              type="button"
+              onClick={() => setHintDismissed(true)}
+              aria-label="Tutup panduan"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-[#aecbfa] hover:bg-[#8ab4f8]/20 cursor-pointer"
+            >
+              ✕
+            </button>
+          </div>
+        )}
 
       {isPaused && state.status === 'playing' && (
         <div
