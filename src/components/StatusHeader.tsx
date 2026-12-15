@@ -55,20 +55,20 @@ export function StatusHeader({
 
   const sanityBarColor =
     sanity > 55
-      ? 'bg-emerald-400'
+      ? 'bg-gradient-to-r from-emerald-500 to-emerald-300'
       : sanity > 25
-        ? 'bg-amber-400'
-        : 'bg-rose-500';
+        ? 'bg-gradient-to-r from-amber-500 to-amber-300'
+        : 'bg-gradient-to-r from-rose-600 to-rose-400';
 
   const suspicionBarColor =
     suspicion < 45
-      ? 'bg-sky-400'
+      ? 'bg-gradient-to-r from-sky-500 to-cyan-300'
       : suspicion < 75
-        ? 'bg-amber-400'
-        : 'bg-rose-500';
+        ? 'bg-gradient-to-r from-amber-500 to-amber-300'
+        : 'bg-gradient-to-r from-rose-600 to-rose-400';
 
   return (
-    <header className="shrink-0 border-b border-[#3c4043] bg-[#202124] px-2.5 py-2 sm:px-5 sm:py-2.5">
+    <header className="shrink-0 border-b border-white/[0.07] bg-[#14151a]/80 px-2.5 py-2 backdrop-blur-xl sm:px-5 sm:py-2.5">
       <div className="mx-auto flex flex-wrap items-center justify-between gap-x-2 gap-y-1.5 sm:gap-3">
         {/* Left: Meeting Badge + Timer + Record */}
         <div className="flex items-center gap-2.5 sm:gap-4">
@@ -104,7 +104,7 @@ export function StatusHeader({
         <div className="order-3 flex w-full flex-1 items-center justify-center gap-2 sm:order-none sm:w-auto sm:gap-5 max-w-2xl">
           {/* Kewarasan (Sanity) */}
           <div
-            className={`flex-1 min-w-[140px] max-w-[260px] rounded-xl bg-[#292a2d] px-3 py-1.5 border transition-colors ${
+            className={`flex-1 min-w-[140px] max-w-[260px] rounded-2xl bg-white/[0.05] px-3 py-1.5 border backdrop-blur transition-colors ${
               sanityLow
                 ? 'border-rose-500/80 animate-pulse'
                 : 'border-[#3c4043]'
@@ -139,7 +139,7 @@ export function StatusHeader({
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(sanity)}
-              className="h-2 w-full overflow-hidden rounded-full bg-[#3c4043]"
+              className="h-2.5 w-full overflow-hidden rounded-full bg-black/40"
             >
               <div
                 className={`h-full rounded-full transition-all duration-150 ${sanityBarColor}`}
@@ -150,7 +150,7 @@ export function StatusHeader({
 
           {/* Kecurigaan Bos (Suspicion) */}
           <div
-            className={`flex-1 min-w-[140px] max-w-[260px] rounded-xl bg-[#292a2d] px-3 py-1.5 border transition-colors ${
+            className={`flex-1 min-w-[140px] max-w-[260px] rounded-2xl bg-white/[0.05] px-3 py-1.5 border backdrop-blur transition-colors ${
               suspicionHigh
                 ? 'border-rose-500/80 animate-pulse'
                 : 'border-[#3c4043]'
@@ -185,7 +185,7 @@ export function StatusHeader({
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(suspicion)}
-              className="h-2 w-full overflow-hidden rounded-full bg-[#3c4043]"
+              className="h-2.5 w-full overflow-hidden rounded-full bg-black/40"
             >
               <div
                 className={`h-full rounded-full transition-all duration-150 ${suspicionBarColor}`}
@@ -197,7 +197,7 @@ export function StatusHeader({
 
         {/* Right: Clout Points + Audio Mute */}
         <div className="flex items-center gap-2">
-          <div className="flex items-center gap-2 rounded-xl bg-[#8ab4f8]/15 border border-[#8ab4f8]/40 px-3 py-1.5">
+          <div className="flex items-center gap-2 rounded-2xl bg-gradient-to-r from-[#8ab4f8]/25 to-violet-500/25 border border-[#8ab4f8]/40 px-3 py-1.5 shadow-[0_0_20px_rgba(138,180,248,0.18)]">
             <Sparkles className="h-4 w-4 text-[#8ab4f8]" />
             <div className="leading-tight">
               <div className="hidden text-[10px] uppercase tracking-wider text-[#aecbfa] sm:block">

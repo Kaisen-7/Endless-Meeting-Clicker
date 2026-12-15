@@ -44,17 +44,17 @@ export default function HomePage() {
   if (state.status === 'idle') {
     return (
       <MotionConfig reducedMotion="user">
-      <main className="min-h-dvh bg-[#202124] text-[#e8eaed] flex items-center justify-center p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6">
-        <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center rounded-3xl border border-[#3c4043] bg-[#292a2d] p-5 sm:p-8 shadow-2xl">
+      <main className="min-h-dvh text-[#e8eaed] flex items-center justify-center p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:p-6">
+        <div className="w-full max-w-4xl grid grid-cols-1 md:grid-cols-12 gap-6 items-center rounded-[2rem] border border-white/10 bg-white/[0.04] p-5 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:p-8">
           {/* Left: Google Meet Lobby Camera Preview */}
           <div className="md:col-span-6 flex flex-col gap-3">
-            <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-[#3c4043] border border-[#5f6368]/60 flex flex-col items-center justify-center px-4 pt-10 pb-12">
+            <div className="relative aspect-video w-full overflow-hidden rounded-3xl bg-gradient-to-br from-[#2b3245] via-[#232733] to-[#1b1e28] border border-white/10 flex flex-col items-center justify-center px-4 pt-10 pb-12 shadow-inner">
               <div className="absolute top-3 left-3 flex items-center gap-1.5 rounded-full bg-[#202124]/80 px-2.5 py-1 text-[11px] font-medium text-[#aecbfa]">
                 <Video className="h-3.5 w-3.5 text-emerald-400" />
                 <span>Pratinjau Kamera</span>
               </div>
 
-              <div className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-[#202124] border-2 border-[#8ab4f8]/60 text-3xl sm:text-4xl shadow-lg">
+              <div className="flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-full bg-gradient-to-br from-[#8ab4f8]/30 to-violet-500/30 border-2 border-[#8ab4f8]/70 text-3xl sm:text-4xl shadow-[0_0_36px_rgba(138,180,248,0.35)]">
                 🙂
               </div>
               <p className="mt-2.5 text-center text-xs text-[#bdc1c6]">
@@ -85,7 +85,7 @@ export default function HomePage() {
               Endless Meeting Clicker
             </span>
 
-            <h1 className="mt-3 text-2xl sm:text-3xl font-bold tracking-tight text-white">
+            <h1 className="mt-3 bg-gradient-to-r from-white via-[#aecbfa] to-violet-300 bg-clip-text text-2xl font-extrabold tracking-tight text-transparent sm:text-4xl">
               Siap bergabung ke rapat tanpa akhir?
             </h1>
             <p className="mt-2 text-sm leading-relaxed text-[#bdc1c6]">
@@ -127,7 +127,7 @@ export default function HomePage() {
             <button
               type="button"
               onClick={startGame}
-              className="mt-6 flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#8ab4f8] px-6 py-3.5 text-sm font-bold text-[#202124] shadow-lg hover:bg-[#aecbfa] focus:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.99] transition-all cursor-pointer"
+              className="mt-6 flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#8ab4f8] to-violet-400 px-6 py-4 text-base font-extrabold text-[#14151a] shadow-[0_12px_36px_rgba(138,180,248,0.4)] transition hover:brightness-110 focus:outline-none focus-visible:ring-2 focus-visible:ring-white active:scale-[0.99] cursor-pointer"
             >
               <Play className="h-4 w-4 fill-current" />
               <span>Gabung Rapat Sekarang</span>
@@ -144,7 +144,7 @@ export default function HomePage() {
 
   return (
     <MotionConfig reducedMotion="user">
-    <div className="h-dvh w-full overflow-hidden flex flex-col bg-[#202124] text-[#e8eaed]">
+    <div className="h-dvh w-full overflow-hidden flex flex-col text-[#e8eaed]">
       <StatusHeader
         elapsedSeconds={state.elapsedSeconds}
         bestDurationSeconds={state.bestDurationSeconds}

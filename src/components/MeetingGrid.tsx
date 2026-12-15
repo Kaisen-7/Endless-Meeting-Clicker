@@ -111,7 +111,7 @@ export function MeetingGrid({
       <div className="grid flex-1 grid-cols-2 gap-2 sm:gap-3 min-h-0">
         {/* Tile 1: Pak Bos (VP of Synergy) */}
         <div
-          className={`relative flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#3c4043] px-2 pt-9 pb-10 sm:p-4 transition-all duration-200 ${
+          className={`relative flex flex-col items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-[#333a4d] to-[#222633] px-2 pt-9 pb-10 shadow-lg sm:p-4 transition-all duration-200 ${
             isBossSpeaking
               ? 'ring-[3px] ring-[#8ab4f8] shadow-[0_0_24px_rgba(138,180,248,0.22)]'
               : 'ring-1 ring-[#5f6368]/40'
@@ -148,14 +148,14 @@ export function MeetingGrid({
           </div>
 
           {/* Bottom Nameplate */}
-          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1.5 rounded-md bg-[#202124]/75 px-2.5 py-1 text-xs font-medium text-white">
+          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1.5 rounded-md bg-black/55 px-2.5 py-1 text-xs font-medium backdrop-blur text-white">
             <Mic className="h-3.5 w-3.5 text-[#8ab4f8]" />
             <span>Pak Bos (Berbicara)</span>
           </div>
         </div>
 
         {/* Tile 2: Rina (Reconnecting...) */}
-        <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#3c4043] px-2 pt-9 pb-10 sm:p-4 ring-1 ring-[#5f6368]/40">
+        <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-[#2e3138] to-[#1f2126] px-2 pt-9 pb-10 shadow-lg sm:p-4 ring-1 ring-white/10">
           <div className="absolute top-2 right-2 sm:top-3 sm:right-3 flex items-center gap-1 rounded-md bg-amber-500/20 px-2 py-1 text-[11px] font-medium text-amber-300">
             <WifiOff className="h-3.5 w-3.5" />
             <span>Sinyal 1 Bar</span>
@@ -173,14 +173,14 @@ export function MeetingGrid({
             </span>
           </div>
 
-          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1.5 rounded-md bg-[#202124]/75 px-2.5 py-1 text-xs font-medium text-[#e8eaed]">
+          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1.5 rounded-md bg-black/55 px-2.5 py-1 text-xs font-medium backdrop-blur text-[#e8eaed]">
             <MicOff className="h-3.5 w-3.5 text-rose-400" />
             <span>Rina (Reconnecting...)</span>
           </div>
         </div>
 
         {/* Tile 3: Budi (Lagi Makan) */}
-        <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl bg-[#3c4043] px-2 pt-9 pb-10 sm:p-4 ring-1 ring-[#5f6368]/40">
+        <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-3xl bg-gradient-to-br from-[#2c3530] to-[#1e2420] px-2 pt-9 pb-10 shadow-lg sm:p-4 ring-1 ring-white/10">
           <div className="absolute top-2 right-2 sm:top-3 sm:right-3 flex items-center gap-1 rounded-md bg-[#202124]/70 px-2 py-1 text-[11px] text-[#bdc1c6]">
             <span>🍜 Sedang Mengunyah</span>
           </div>
@@ -194,7 +194,7 @@ export function MeetingGrid({
             </span>
           </div>
 
-          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1.5 rounded-md bg-[#202124]/75 px-2.5 py-1 text-xs font-medium text-[#e8eaed]">
+          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1.5 rounded-md bg-black/55 px-2.5 py-1 text-xs font-medium backdrop-blur text-[#e8eaed]">
             <MicOff className="h-3.5 w-3.5 text-rose-400" />
             <span>Budi (Lagi Makan)</span>
           </div>
@@ -202,12 +202,12 @@ export function MeetingGrid({
 
         {/* Tile 4: Kamu (Player) */}
         <div
-          className={`relative flex flex-col items-center justify-center overflow-hidden rounded-2xl px-2 pt-9 pb-10 sm:p-4 transition-colors ${
+          className={`relative flex flex-col items-center justify-center overflow-hidden rounded-3xl px-2 pt-9 pb-10 shadow-lg sm:p-4 transition-colors ${
             isCameraOff
-              ? 'bg-[#252629] ring-2 ring-rose-500/60'
+              ? 'bg-gradient-to-br from-[#33222a] to-[#21181d] ring-2 ring-rose-500/60'
               : hasBlurBg
                 ? 'bg-gradient-to-br from-[#323842] via-[#3c4043] to-[#2d343d] ring-1 ring-[#8ab4f8]/50'
-                : 'bg-[#3c4043] ring-1 ring-[#5f6368]/40'
+                : 'bg-gradient-to-br from-[#2b3245] to-[#1f2431] ring-1 ring-[#8ab4f8]/40'
           }`}
         >
           {/* Active upgrade badges on player tile */}
@@ -274,7 +274,7 @@ export function MeetingGrid({
             </div>
           )}
 
-          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1.5 rounded-md bg-[#202124]/75 px-2.5 py-1 text-xs font-medium text-white">
+          <div className="absolute bottom-2 left-2 sm:bottom-3 sm:left-3 flex items-center gap-1.5 rounded-md bg-black/55 px-2.5 py-1 text-xs font-medium backdrop-blur text-white">
             <MicOff className="h-3.5 w-3.5 text-rose-400" />
             <span>Kamu (Anda)</span>
           </div>
@@ -283,7 +283,7 @@ export function MeetingGrid({
 
       {/* Live Subtitle Overlay */}
       <div
-        className={`shrink-0 rounded-xl border px-3.5 py-2.5 shadow-md transition-colors ${
+        className={`shrink-0 rounded-2xl border px-3.5 py-2.5 shadow-lg backdrop-blur transition-colors ${
           isLowSanity
             ? 'border-rose-500/60 bg-rose-950/60 animate-glitch'
             : 'border-[#3c4043] bg-[#17181b]/95'

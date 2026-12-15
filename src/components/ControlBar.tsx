@@ -57,7 +57,7 @@ export function ControlBar({
   const thumbReady = thumbCooldown <= 0 && !disabled;
 
   return (
-    <footer className="shrink-0 border-t border-[#3c4043] bg-[#202124] px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:px-5">
+    <footer className="shrink-0 border-t border-white/[0.07] bg-[#14151a]/85 px-3 pt-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] backdrop-blur-xl sm:px-5">
       <div className="mx-auto flex items-center justify-between gap-2">
         {/* Left: Meeting Code & Time */}
         <div className="hidden lg:flex items-center gap-2 text-xs text-[#9aa0a6]">
@@ -75,7 +75,7 @@ export function ControlBar({
             type="button"
             onClick={onNod}
             disabled={disabled}
-            className="group relative flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-[#8ab4f8] px-4 py-2.5 text-sm font-bold shadow-[0_0_18px_rgba(138,180,248,0.35)] sm:min-h-11 sm:w-auto sm:text-sm sm:font-semibold text-[#202124] shadow-md hover:bg-[#aecbfa] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ab4f8]"
+            className="group relative flex min-h-13 w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#8ab4f8] to-violet-400 px-4 py-2.5 text-sm font-bold shadow-[0_0_18px_rgba(138,180,248,0.35)] sm:min-h-11 sm:w-auto sm:text-sm sm:font-semibold text-[#202124] shadow-md hover:bg-[#aecbfa] active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#8ab4f8]"
           >
             <UserCheck className="h-4 w-4 shrink-0" />
             <span className="whitespace-nowrap">Angguk-angguk</span><span className="whitespace-nowrap text-[11px] font-semibold opacity-70 sm:hidden">+2 Poin · -1 Curiga</span>
@@ -91,7 +91,7 @@ export function ControlBar({
             disabled={!notedReady}
             className={`relative overflow-hidden flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium border transition-all ${
               notedReady
-                ? 'bg-[#3c4043] border-[#5f6368] text-white hover:bg-[#4a4e52] active:scale-95 cursor-pointer'
+                ? 'bg-white/[0.07] border-white/15 text-white backdrop-blur hover:bg-white/[0.13] active:scale-95 cursor-pointer'
                 : 'bg-[#292a2d] border-[#3c4043] text-[#9aa0a6] cursor-not-allowed'
             }`}
           >
@@ -122,7 +122,7 @@ export function ControlBar({
             disabled={!thumbReady}
             className={`relative overflow-hidden flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-medium border transition-all ${
               thumbReady
-                ? 'bg-[#3c4043] border-[#5f6368] text-white hover:bg-[#4a4e52] active:scale-95 cursor-pointer'
+                ? 'bg-white/[0.07] border-white/15 text-white backdrop-blur hover:bg-white/[0.13] active:scale-95 cursor-pointer'
                 : 'bg-[#292a2d] border-[#3c4043] text-[#9aa0a6] cursor-not-allowed'
             }`}
           >
@@ -156,8 +156,8 @@ export function ControlBar({
             title="Matikan kamera untuk memulihkan Kewarasan (+4/dtk), tapi Kecurigaan Bos naik drastis!"
             className={`flex min-h-11 items-center gap-2 rounded-full px-4 py-2.5 text-xs sm:text-sm font-semibold border transition-all active:scale-95 disabled:opacity-50 cursor-pointer ${
               isCameraOff
-                ? 'bg-rose-600 border-rose-500 text-white hover:bg-rose-500 shadow-[0_0_16px_rgba(225,29,72,0.4)]'
-                : 'bg-[#3c4043] border-[#5f6368] text-white hover:bg-[#4a4e52]'
+                ? 'bg-gradient-to-r from-rose-600 to-rose-500 border-rose-400/60 text-white hover:brightness-110 shadow-[0_0_20px_rgba(225,29,72,0.45)]'
+                : 'bg-white/[0.07] border-white/15 text-white backdrop-blur hover:bg-white/[0.13]'
             }`}
           >
             {isCameraOff ? (

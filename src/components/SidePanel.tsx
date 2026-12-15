@@ -64,7 +64,7 @@ export function SidePanel({
   }, [chatLog.length, activeTab]);
 
   const panelContent = (
-    <div className="flex h-full flex-col bg-[#292a2d] border-l border-[#3c4043]">
+    <div className="flex h-full flex-col bg-[#191b21]/95 border-l border-white/[0.07] backdrop-blur-xl">
       {/* Tab Header */}
       <div className="flex items-center justify-between border-b border-[#3c4043] px-3 pt-2.5">
         <div className="flex flex-1 gap-1">
@@ -139,10 +139,10 @@ export function SidePanel({
             return (
               <div
                 key={u.id}
-                className={`rounded-xl border p-3 transition-colors ${
+                className={`rounded-2xl border p-3.5 transition-all ${
                   canAfford
-                    ? 'bg-[#303236] border-[#5f6368] hover:border-[#8ab4f8]/70'
-                    : 'bg-[#242528] border-[#3c4043]/80 opacity-85'
+                    ? 'bg-gradient-to-br from-white/[0.07] to-white/[0.03] border-[#8ab4f8]/45 shadow-[0_0_18px_rgba(138,180,248,0.12)] hover:border-[#8ab4f8]/80'
+                    : 'bg-white/[0.03] border-white/[0.07] opacity-80'
                 }`}
               >
                 <div className="flex items-start justify-between gap-2">
@@ -151,7 +151,7 @@ export function SidePanel({
                       <UpgradeIcon icon={u.icon} />
                     </div>
                     <div>
-                      <h3 className="text-xs font-semibold text-white leading-tight">
+                      <h3 className="text-sm font-bold text-white leading-tight">
                         {u.name}
                       </h3>
                       <span className="text-[10px] font-mono text-[#9aa0a6]">
@@ -164,9 +164,9 @@ export function SidePanel({
                     type="button"
                     onClick={() => onBuyUpgrade(u.id)}
                     disabled={!canAfford}
-                    className={`shrink-0 rounded-lg px-2.5 py-1.5 text-xs font-bold font-mono transition-all ${
+                    className={`flex min-h-11 shrink-0 items-center rounded-xl px-3 py-1.5 text-xs font-bold font-mono transition-all ${
                       canAfford
-                        ? 'bg-[#8ab4f8] text-[#202124] hover:bg-[#aecbfa] active:scale-95 cursor-pointer'
+                        ? 'bg-gradient-to-r from-[#8ab4f8] to-violet-400 text-[#14151a] shadow-[0_6px_18px_rgba(138,180,248,0.35)] hover:brightness-110 active:scale-95 cursor-pointer'
                         : 'bg-[#3c4043] text-[#9aa0a6] cursor-not-allowed'
                     }`}
                   >
@@ -174,7 +174,7 @@ export function SidePanel({
                   </button>
                 </div>
 
-                <p className="mt-2 text-[11px] leading-relaxed text-[#bdc1c6]">
+                <p className="mt-2 text-xs leading-relaxed text-[#bdc1c6]">
                   {u.description}
                 </p>
               </div>
