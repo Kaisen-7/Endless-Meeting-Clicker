@@ -264,6 +264,18 @@ export function MeetingGrid({
                 className="relative flex h-14 w-14 sm:h-24 sm:w-24 items-center justify-center rounded-full bg-gradient-to-br from-[#8ab4f8]/25 to-[#3c4043] border-2 border-[#8ab4f8]/70 text-3xl sm:text-5xl shadow-lg select-none"
               >
                 {hasAiAvatar ? '🤖' : hasGlasses ? '😎' : '🙂'}
+                {lastNodAt > 0 && (
+                  <motion.span
+                    key={`nod-${lastNodAt}`}
+                    initial={{ opacity: 0, y: 4, scale: 0.8 }}
+                    animate={{ opacity: [0, 1, 1, 0], y: -26, scale: 1 }}
+                    transition={{ duration: 0.85, ease: 'easeOut' }}
+                    aria-hidden="true"
+                    className="pointer-events-none absolute -top-2 right-0 rounded-full bg-gradient-to-r from-[#8ab4f8] to-violet-400 px-2 py-0.5 font-mono text-[11px] font-extrabold text-[#14151a] shadow-lg"
+                  >
+                    +2
+                  </motion.span>
+                )}
               </motion.div>
               <span className="mt-2 flex items-center gap-1 text-center text-[10px] sm:text-[11px] text-[#bdc1c6]">
                 <Coffee className="h-3 w-3 text-amber-300" />

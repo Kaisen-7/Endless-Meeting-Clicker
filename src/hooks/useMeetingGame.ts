@@ -1,6 +1,14 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useReducer, useRef, useState } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useMemo,
+  useReducer,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from 'react';
 import {
   AMBIENT_CHATS,
   BOSS_BUZZWORDS,
@@ -475,7 +483,21 @@ export function useMeetingGame() {
   const [state, dispatch] = useReducer(meetingReducer, undefined, () =>
     createInitialState(0)
   );
-  const [isMuted, setIsMuted] = useState(false);
+  // Suara mati secara bawaan; hanya menyala bila pengguna mengaktifkannya.
+  // Preferensi dibaca lewat useSyncExternalStore agar aman dari hydration.
+  const storedSoundOn = useSyncExternalStore(
+    () => () => {},
+    () => {
+      try {
+        return window.localStorage.getItem('emc-sound-enabled') === '1';
+      } catch {
+        return false;
+      }
+    },
+    () => false
+  );
+  const [mutedOverride, setMutedOverride] = useState<boolean | null>(null);
+  const isMuted = mutedOverride ?? !storedSoundOn;
   const [isPaused, setIsPaused] = useState(false);
   const pausedAtRef = useRef<number | null>(null);
   const isPausedRef = useRef(false);
@@ -490,6 +512,11 @@ export function useMeetingGame() {
   useEffect(() => {
     stateRef.current = state;
   }, [state]);
+
+  // Sinkronkan mesin suara dengan status mute (bawaan: mati)
+  useEffect(() => {
+    soundFx.setMuted(isMuted);
+  }, [isMuted]);
 
   // Load best duration record from localStorage once on mount
   useEffect(() => {
@@ -750,12 +777,16 @@ export function useMeetingGame() {
   }, []);
 
   const toggleMute = useCallback(() => {
-    setIsMuted((prev) => {
-      const next = !prev;
-      soundFx.setMuted(next);
+    setMutedOverride((prev) => {
+      const next = !(prev ?? !storedSoundOn);
+      try {
+        window.localStorage.setItem('emc-sound-enabled', next ? '0' : '1');
+      } catch {
+        // abaikan
+      }
       return next;
     });
-  }, []);
+  }, [storedSoundOn]);
 
   // Keyboard shortcuts while playing (disabled when QTE modal is open)
   useEffect(() => {
